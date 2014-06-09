@@ -2415,16 +2415,16 @@ Or download the v0.1 release at [[https://raw.githubusercontent.com/wiki/SELinux
 
 = CIL Quick Reference =
 
-[[CilContainers|CilContainers Container statements (block, macro, optional, etc)]]
+[[CilContainers Container statements (block, macro, optional, etc)|CilContainers]]
 
-[[CilUsers|CilUsers User Statements]]
+[[CilUsers User Statements|CilUsers]]
 
-[[CilRoles|CilRoles Role Statements]]
+[[CilRoles Role Statements|CilRoles]]
 
-[[CilTypes|CilTypes Type Enforcement and Attribute Statements]]
+[[CilTypes Type Enforcement and Attribute Statements|CilTypes]]
 
-[[CilTeRules|CilTeRules Type Enforcement Rules]]
+[[CilTeRules Type Enforcement Rules|CilTeRules]]
 
-[[CilAvRules|CilAvRules Access Vector Rules]]
+[[CilAvRules Access Vector Rules|CilAvRules]]
 
-[[CilConstraints|CilConstraints Constraints]]
+[[CilConstraints Constraints|CilConstraints]]
