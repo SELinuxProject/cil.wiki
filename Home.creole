@@ -2410,21 +2410,21 @@ To check out the in-progress CIL compiler, just:
 git clone https://github.com/SELinuxProject/cil
 }}}
 
-Or download the v0.1 release at [https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/secilc-0.1.tar.gz]
+Or download the v0.1 release at [[https://raw.githubusercontent.com/wiki/SELinuxProject/cil/files/secilc-0.1.tar.gz]]
 
 
 = CIL Quick Reference =
 
-[CilContainers Container statements (block, macro, optional, etc)]
+[[CilContainers|CilContainers Container statements (block, macro, optional, etc)]]
 
-[CilUsers User Statements]
+[[CilUsers|CilUsers User Statements]]
 
-[CilRoles Role Statements]
+[[CilRoles|CilRoles Role Statements]]
 
-[CilTypes Type Enforcement and Attribute Statements]
+[[CilTypes|CilTypes Type Enforcement and Attribute Statements]]
 
-[CilTeRules Type Enforcement Rules]
+[[CilTeRules|CilTeRules Type Enforcement Rules]]
 
-[CilAvRules Access Vector Rules]
+[[CilAvRules|CilAvRules Access Vector Rules]]
 
-[CilConstraints Constraints]
+[[CilConstraints|CilConstraints Constraints]]
