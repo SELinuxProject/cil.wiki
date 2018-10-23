@@ -158,11 +158,11 @@ This chapter is a reference manual for the CIL language.
 
 The CIL language is composed of a handful of symbols tied together using a LISP inspired syntax for easy parsing. The symbol types are:
 
- 1. Symbol - character sequence without spaces and a restricted character set (e.g., type, httpd_t, and user_r).
- 2. Quoted String - a character sequence enclosed in quotes used to store arbitrary strings (e.g., "^/usr/shared/*.?").
- 3. IPv4 and IPv6 Addresses - IP addresses for both v4 and v6 addressing. The symbol and number types are intentionally restricted to allow easy identification of IP addresses for easy parsing and syntax checking (e.g., 127.0.0.1).
- 4. Numbers - numbers are simple integers (e.g., 443).
- 5. Variables - variables are symbols that begin with a dollar sign ($foo) that are used in transforms. Regular symbol can never begin with dollar to distinguish this usage.
+ # Symbol - character sequence without spaces and a restricted character set (e.g., type, httpd_t, and user_r).
+ # Quoted String - a character sequence enclosed in quotes used to store arbitrary strings (e.g., "^/usr/shared/*.?").
+ # IPv4 and IPv6 Addresses - IP addresses for both v4 and v6 addressing. The symbol and number types are intentionally restricted to allow easy identification of IP addresses for easy parsing and syntax checking (e.g., 127.0.0.1).
+ # Numbers - numbers are simple integers (e.g., 443).
+ # Variables - variables are symbols that begin with a dollar sign ($foo) that are used in transforms. Regular symbol can never begin with dollar to distinguish this usage.
  
 === S-Expressions ===
  
@@ -583,15 +583,15 @@ In this example, the second type is in the httpd namespace and the dot operator 
 There are two forms of name resolution, one for local names and one for qualified names. Qualified names have a dot and can either be partially specified (if they refer to child namespaces) or fully qualified if they begin in the global namespace.
 
 Local name resolution is as follows:
- 1. First the local namespace is searched for the symbol and, if found, resolution is stopped. Local resolution may require examining an inheritance hierarchy for the symbol declaration or expanding macros. Traversing the inheritance hierarchy is fundamentally different from traversing the namespace hierarchy. A symbol declared in the parent (inheritance-wise) is still declared in the local namespace, it is just that the declaration happens indirectly through the inheritance mechanism.
- 2. The global namespace is searched - if the symbol is found resolution is stopped.
- 3. If the symbol has not been found, then an error is produced.
+ # First the local namespace is searched for the symbol and, if found, resolution is stopped. Local resolution may require examining an inheritance hierarchy for the symbol declaration or expanding macros. Traversing the inheritance hierarchy is fundamentally different from traversing the namespace hierarchy. A symbol declared in the parent (inheritance-wise) is still declared in the local namespace, it is just that the declaration happens indirectly through the inheritance mechanism.
+ # The global namespace is searched - if the symbol is found resolution is stopped.
+ # If the symbol has not been found, then an error is produced.
 
 Qualified name resolution is as follows:
- 1. The first component of the name is selected and the local namespace is searched for blocks with that name. If a block is found, then resolution continues at step 3 otherwise the next step is performed. If the symbol begins with a dot (e.g. is global), resolution begins at step 2).
- 2. The global namespace is searched for a block with the name of the first component (or second if the symbol started with a dot). If a block is found, then resolution continues. If not, an error is produced.
- 3. At this step, a namespace matching the first component of the name has been found, either in a child block or the global namespace. If there is only one other component, step 4 is performed. Otherwise, for components until the final component the blocks are identified recursively. If at any point a block is not found an error is thrown.
- 4. For the final component the appropriate local declaration is searched in the final namespace, either finding the symbol or producing an error.
+ # The first component of the name is selected and the local namespace is searched for blocks with that name. If a block is found, then resolution continues at step 3 otherwise the next step is performed. If the symbol begins with a dot (e.g. is global), resolution begins at step 2).
+ # The global namespace is searched for a block with the name of the first component (or second if the symbol started with a dot). If a block is found, then resolution continues. If not, an error is produced.
+ # At this step, a namespace matching the first component of the name has been found, either in a child block or the global namespace. If there is only one other component, step 4 is performed. Otherwise, for components until the final component the blocks are identified recursively. If at any point a block is not found an error is thrown.
+ # For the final component the appropriate local declaration is searched in the final namespace, either finding the symbol or producing an error.
 
 Here is an example of all forms of qualified resolution:
 {{{
@@ -739,9 +739,9 @@ In CIL it is possible to declare names for objects that currently cannot be name
 In this example, the named context node_default_label is declared and then used in a nodecon statement. The unnamed objects for the two ip addresses are declared inline.
 
 For these objects - which include contexts and ip addresses - that have named and unnamed declarations there are three declaration forms:
- 1. Explicit anonymous declarations - this form uses a declaration syntax (e.g., (ipaddr 127.0.0.1)) but does not include a name. This form is most typically used when passing the item as an parameter in a call statement (e.g., (call default_label_node (ipaddr 127.0.0.1))). This form exists to avoid type inference for anonymous objects.
- 2. Anonymous declarations - the anonymous form is used when the object type can be reliably inferred, most often positionally (e.g., (nodecon 127.0.0.1 255.255.255.0 (system_u system_r node_t (s0) (s0)))). In this form, the declaration keyword and the object name is omitted.
- 3. Named declarations - this is the form above where the keyword is used along with a name for the object.
+ # Explicit anonymous declarations - this form uses a declaration syntax (e.g., (ipaddr 127.0.0.1)) but does not include a name. This form is most typically used when passing the item as an parameter in a call statement (e.g., (call default_label_node (ipaddr 127.0.0.1))). This form exists to avoid type inference for anonymous objects.
+ # Anonymous declarations - the anonymous form is used when the object type can be reliably inferred, most often positionally (e.g., (nodecon 127.0.0.1 255.255.255.0 (system_u system_r node_t (s0) (s0)))). In this form, the declaration keyword and the object name is omitted.
+ # Named declarations - this is the form above where the keyword is used along with a name for the object.
 
 === Inheritance ===
 
