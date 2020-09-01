@@ -189,7 +189,7 @@ This example contains a list that contains two symbols ("block" and "foo") and a
  			        (allow a c (dir (read)))))
  		(type bar))
 }}}
-CIL does not currently use any of the other special syntax often used by LISP of Scheme (such as "'" or "#:keyword"). The syntax as defined reserves most of the commonly used symbols if such syntax is needed in the future.
+CIL does not currently use any of the other special syntax often used by LISP dialects like Scheme or Common Lisp, such as "'" or "#:keyword". The syntax as defined reserves most of the commonly used symbols if such syntax is needed in the future.
 
 === Basic Token Types ===
  
