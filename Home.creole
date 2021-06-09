@@ -199,7 +199,7 @@ Symbols are charactar sequences (strings) without whitespace not enclosed in quo
 {{{
 	(foo bar123)
 }}}
-The allowable characters in a symbol are the upper and lowercase ascii letters (a-zA-Z), ascii digits (0-9), and special characters ("*$-_%@+-!."). Notable characters not allowed include single and double quotes (" and '). Symbols must start with a letter.
+The allowable characters in a symbol are the upper and lowercase ascii letters (a-zA-Z), ascii digits (0-9), and special characters ("*$-_%@+!."). Notable characters not allowed include single and double quotes (" and '). Symbols must start with a letter.
  
 Symbols are terminated by whitespace or parentheses (at the end of lists or at the beginning of nested lists). Whitespace separation is most typically spaces as in the example above. However, newlines and tabs are also exceptable, as in:
 {{{
